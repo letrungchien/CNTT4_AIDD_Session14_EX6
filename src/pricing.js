@@ -4,85 +4,85 @@
 const { vnd } = require('./utils/money');
 
 function calculatePrice(d) {
-  var t = 0;
-  var k = d.kg;
-  if (d.service == 'wash_dry') {
-    if (k < 3) k = 3;
-    k = Math.ceil(k * 2) / 2;
-    t = k * 15000;
-    if (d.member && k > 5) t = t - t * 10 / 100;
-    if (d.rush) t = t + t * 50 / 100;
-    t = Math.round(t / 1000) * 1000;
-    return t;
+  var total = 0;
+  var kg = d.kg;
+  if (d.service === 'wash_dry') {
+    if (kg < 3) kg = 3;
+    kg = Math.ceil(kg * 2) / 2;
+    total = kg * 15000;
+    if (d.member && kg > 5) total = total - total * 10 / 100;
+    if (d.rush) total = total + total * 50 / 100;
+    total = Math.round(total / 1000) * 1000;
+    return total;
   }
-  if (d.service == 'wash_iron') {
-    if (k < 3) k = 3;
-    k = Math.ceil(k * 2) / 2;
-    t = k * 25000;
-    if (d.member && k > 5) t = t - t * 10 / 100;
-    if (d.rush) t = t + t * 50 / 100;
-    t = Math.round(t / 1000) * 1000;
-    return t;
+  if (d.service === 'wash_iron') {
+    if (kg < 3) kg = 3;
+    kg = Math.ceil(kg * 2) / 2;
+    total = kg * 25000;
+    if (d.member && kg > 5) total = total - total * 10 / 100;
+    if (d.rush) total = total + total * 50 / 100;
+    total = Math.round(total / 1000) * 1000;
+    return total;
   }
-  if (d.service == 'iron') {
-    if (k < 2) k = 2;
-    k = Math.ceil(k * 2) / 2;
-    t = k * 12000;
-    if (d.member && k > 5) t = t - t * 10 / 100;
-    if (d.rush) t = t + t * 30 / 100;
-    t = Math.round(t / 1000) * 1000;
-    return t;
+  if (d.service === 'iron') {
+    if (kg < 2) kg = 2;
+    kg = Math.ceil(kg * 2) / 2;
+    total = kg * 12000;
+    if (d.member && kg > 5) total = total - total * 10 / 100;
+    if (d.rush) total = total + total * 30 / 100;
+    total = Math.round(total / 1000) * 1000;
+    return total;
   }
-  if (d.service == 'dry_clean') {
-    var m = d.item_count;
-    if (!m) m = 0;
-    t = m * 60000;
-    if (d.member && m > 5) t = t - t * 10 / 100;
-    if (d.rush) t = t + t * 50 / 100;
-    t = Math.round(t / 1000) * 1000;
-    return t;
+  if (d.service === 'dry_clean') {
+    var itemCount = d.item_count;
+    if (!itemCount) itemCount = 0;
+    total = itemCount * 60000;
+    if (d.member && itemCount > 5) total = total - total * 10 / 100;
+    if (d.rush) total = total + total * 50 / 100;
+    total = Math.round(total / 1000) * 1000;
+    return total;
   }
   return -1;
 }
 
 function invoiceLine(d) {
-  var s = '';
-  var k = d.kg;
-  if (d.service == 'wash_dry') {
-    if (k < 3) k = 3;
-    k = Math.ceil(k * 2) / 2;
-    s = 'Giặt sấy ' + String(k).replace('.', ',') + ' kg x ' + vnd(15000);
-    if (d.member && k > 5) s = s + ', thành viên -10%';
-    if (d.rush) s = s + ', gấp +50%';
-    s = s + ' = ' + vnd(calculatePrice(d));
-    return s;
+  var line = '';
+  var kg = d.kg;
+  if (d.service === 'wash_dry') {
+    if (kg < 3) kg = 3;
+    kg = Math.ceil(kg * 2) / 2;
+    line = 'Giặt sấy ' + String(kg).replace('.', ',') + ' kg x ' + vnd(15000);
+    if (d.member && kg > 5) line = line + ', thành viên -10%';
+    if (d.rush) line = line + ', gấp +50%';
+    line = line + ' = ' + vnd(calculatePrice(d));
+    return line;
   }
-  if (d.service == 'wash_iron') {
-    if (k < 3) k = 3;
-    k = Math.ceil(k * 2) / 2;
-    s = 'Giặt ủi ' + String(k).replace('.', ',') + ' kg x ' + vnd(25000);
-    if (d.member && k > 5) s = s + ', thành viên -10%';
-    if (d.rush) s = s + ', gấp +50%';
-    s = s + ' = ' + vnd(calculatePrice(d));
-    return s;
+  if (d.service === 'wash_iron') {
+    if (kg < 3) kg = 3;
+    kg = Math.ceil(kg * 2) / 2;
+    line = 'Giặt ủi ' + String(kg).replace('.', ',') + ' kg x ' + vnd(25000);
+    if (d.member && kg > 5) line = line + ', thành viên -10%';
+    if (d.rush) line = line + ', gấp +50%';
+    line = line + ' = ' + vnd(calculatePrice(d));
+    return line;
   }
-  if (d.service == 'iron') {
-    if (k < 2) k = 2;
-    k = Math.ceil(k * 2) / 2;
-    s = 'Ủi ' + String(k).replace('.', ',') + ' kg x ' + vnd(12000);
-    if (d.member && k > 5) s = s + ', thành viên -10%';
-    if (d.rush) s = s + ', gấp +30%';
-    s = s + ' = ' + vnd(calculatePrice(d));
-    return s;
+  if (d.service === 'iron') {
+    if (kg < 2) kg = 2;
+    kg = Math.ceil(kg * 2) / 2;
+    line = 'Ủi ' + String(kg).replace('.', ',') + ' kg x ' + vnd(12000);
+    if (d.member && kg > 5) line = line + ', thành viên -10%';
+    if (d.rush) line = line + ', gấp +30%';
+    line = line + ' = ' + vnd(calculatePrice(d));
+    return line;
   }
-  if (d.service == 'dry_clean') {
-    var m = d.item_count;
-    if (!m) m = 0;
-    s = 'Giặt khô ' + m + ' món x ' + vnd(60000);
-    if (d.member && m > 5) s = s + ', thành viên -10%';
-    if (d.rush) s = s + ', gấp +50%';
-    s = s + ' = ' + vnd(calculatePrice(d));
-    return s;
+  if (d.service === 'dry_clean') {
+    var itemCount = d.item_count;
+    if (!itemCount) itemCount = 0;
+    line = 'Giặt khô ' + itemCount + ' món x ' + vnd(60000);
+    if (d.member && itemCount > 5) line = line + ', thành viên -10%';
+    if (d.rush) line = line + ', gấp +50%';
+    line = line + ' = ' + vnd(calculatePrice(d));
+    return line;
   }
   return 'Dịch vụ không rõ: ' + d.service;
 }
